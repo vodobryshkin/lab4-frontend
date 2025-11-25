@@ -1,38 +1,24 @@
-# lab4-front
+# Лабораторная #4 по веб-программированию (frontend)
+## ТЗ
+![](task/areas.png)
 
-This template should help get you started developing with Vue 3 in Vite.
+Общая предметная область такая же, как и в ЛР 1-3 (https://github.com/vodobryshkin/web3).
 
-## Recommended IDE Setup
+### Общие требования к выполнению клиентской части
+- Уровень front-end должен быть построен на Vue.js с использованием обычных полей ввода HTML.
+- Приложение должно включать в себя 2 страницы - стартовую и основную страницу приложения. Обе страницы приложения должны быть адаптированы для отображения в 3 режимах:
+  - "Десктопный" - для устройств, ширина экрана которых равна или превышает 1145 пикселей.
+  - "Планшетный" - для устройств, ширина экрана которых равна или превышает 740, но меньше 1145 пикселей.
+  - "Мобильный"- для устройств, ширина экрана которых меньше 740 пикселей.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+### Требования к стартовой странице
+Стартовая страница должна содержать следующие элементы:
+- "Шапку", содержащую ФИО студента, номер группы и номер варианта.
+- Форму для ввода логина и пароля.
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
+### Требования к основной странице
+Основная страница приложения должна содержать следующие элементы:
+- Набор полей ввода для задания координат точки и радиуса области в соответствии с вариантом задания: Text (-3 ... 5) для координаты по оси X, Text (-3 ... 5) для координаты по оси Y, и Text (-3 ... 5) для задания радиуса области. Если поле ввода допускает ввод заведомо некорректных данных (таких, например, как буквы в координатах точки или отрицательный радиус), то приложение должно осуществлять их валидацию.
+- Динамически обновляемую картинку, изображающую область на координатной плоскости в соответствии с номером варианта и точки, координаты которых были заданы пользователем. Клик по картинке должен инициировать сценарий, осуществляющий определение координат новой точки и отправку их на сервер для проверки её попадания в область. Цвет точек должен зависить от факта попадания / непопадания в область. Смена радиуса также должна инициировать перерисовку картинки.
+- Таблицу со списком результатов предыдущих проверок.
+- Ссылку, по которой аутентифицированный пользователь может закрыть свою сессию и вернуться на стартовую страницу приложения.
