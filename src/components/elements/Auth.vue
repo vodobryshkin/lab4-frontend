@@ -12,27 +12,36 @@ const toggleMode = () => {
 
 <template>
   <form class="form" @submit.prevent>
-    <AuthForm
-        :required-value="isLogin"
-        :toggle-function="toggleMode"
-        for-what="Вход в аккаунт"
-        submit-description="Вход"
-        opposite-description="Нет аккаунта? Зарегистрируйтесь!"
-    />
+    <div class="container">
+      <AuthForm
+          :required-value="isLogin"
+          :toggle-function="toggleMode"
+          for-what="Вход в аккаунт"
+          submit-description="Вход"
+          opposite-description="Нет аккаунта? Зарегистрируйтесь!"
+      />
 
-    <AuthForm
-        :required-value="!isLogin"
-        :toggle-function="toggleMode"
-        for-what="Создание аккаунта"
-        submit-description="Регистрация"
-        opposite-description="Уже есть аккаунт? Войти"
-    />
+      <AuthForm
+          :required-value="!isLogin"
+          :toggle-function="toggleMode"
+          for-what="Создание аккаунта"
+          submit-description="Регистрация"
+          opposite-description="Уже есть аккаунт? Войти"
+      />
+    </div>
+
   </form>
 </template>
 
 <style scoped>
 .form {
-  margin-top: 140px;
+  margin-top: 70px;
   width: 100%;
+
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+
+  color: #000;
 }
 </style>

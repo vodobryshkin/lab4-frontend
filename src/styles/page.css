@@ -1,0 +1,14 @@
+body {
+    background: #5fa756;
+    color: #e0e0e0;
+
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+h1 {
+    font-weight: 700;
+}
+
+input,
+button {
+    font-family: inherit;
+}
