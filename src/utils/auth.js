@@ -19,7 +19,7 @@ export function handleAjaxResponse(responseData) {
             }
         }
     }
-    toast("Запрос успешно выполнен.")
+    toast("Запрос успешно выполнен")
 }
 
 export function handleValidationError(responseData) {
@@ -119,7 +119,7 @@ export const handleSubmit = async (props, authForm, router) => {
         handleAjaxResponse(data);
 
         if (response.ok) {
-            localStorage.setItem("jwt", JSON.stringify(response.headers.get("Authorization")));
+            localStorage.setItem("jwt", response.headers.get("Authorization"));
             router.push("/app");
         }
 

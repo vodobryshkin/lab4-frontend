@@ -33,14 +33,4 @@ const toggleMode = () => {
 </template>
 
 <style scoped>
-.form {
-  margin-top: 70px;
-  width: 100%;
-
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-
-  color: #000;
-}
 </style>
