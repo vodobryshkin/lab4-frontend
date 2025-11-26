@@ -19,7 +19,6 @@ const toggleMode = () => {
           submit-description="Вход"
           opposite-description="Нет аккаунта? Зарегистрируйтесь!"
       />
-
       <AuthForm
           :required-value="!isLogin"
           :toggle-function="toggleMode"
