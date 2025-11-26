@@ -1,5 +1,5 @@
 <script setup>
-import InputField from "@/components/elements/InputField.vue";
+import InputField from "@/components/elements/common/InputField.vue";
 import {
   handleSubmit,
 } from "@/utils/auth.js";

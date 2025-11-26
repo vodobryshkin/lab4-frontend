@@ -3,7 +3,9 @@
 </script>
 
 <template>
-<h1>HIIIII, MY NIGGA</h1>
+<form>
+
+</form>
 </template>
 
 <style scoped>

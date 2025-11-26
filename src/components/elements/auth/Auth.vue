@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import AuthForm from "@/components/elements/AuthForm.vue";
+import AuthForm from "@/components/elements/auth/AuthForm.vue";
 
 const isLogin = ref(true);
 
