@@ -14,6 +14,7 @@ const props = defineProps({
   }
 });
 
+
 const emit = defineEmits(['update:modelValue'])
 
 const onInput = (event) => {
@@ -27,7 +28,7 @@ const onInput = (event) => {
         :id="neededFor"
         :value="modelValue"
         @input="onInput"
-        :type="neededFor === 'password' ? 'password' : 'text'"
+        :type="neededFor"
         class="field-input"
         placeholder=" "
     />

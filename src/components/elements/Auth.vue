@@ -16,7 +16,6 @@ const toggleMode = () => {
       <AuthForm
           :required-value="isLogin"
           :toggle-function="toggleMode"
-          for-what="Вход в аккаунт"
           submit-description="Вход"
           opposite-description="Нет аккаунта? Зарегистрируйтесь!"
       />
@@ -24,7 +23,8 @@ const toggleMode = () => {
       <AuthForm
           :required-value="!isLogin"
           :toggle-function="toggleMode"
-          for-what="Создание аккаунта"
+          for-what="register"
+          for-what-description="Создание аккаунта"
           submit-description="Регистрация"
           opposite-description="Уже есть аккаунт? Войдите!"
       />
