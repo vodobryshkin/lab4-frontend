@@ -26,7 +26,7 @@ const toggleMode = () => {
           :toggle-function="toggleMode"
           for-what="Создание аккаунта"
           submit-description="Регистрация"
-          opposite-description="Уже есть аккаунт? Войти"
+          opposite-description="Уже есть аккаунт? Войдите!"
       />
     </div>
 

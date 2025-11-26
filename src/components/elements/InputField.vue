@@ -27,7 +27,7 @@ const onInput = (event) => {
         :id="neededFor"
         :value="modelValue"
         @input="onInput"
-        type="text"
+        :type="neededFor === 'password' ? 'password' : 'text'"
         class="field-input"
         placeholder=" "
     />
