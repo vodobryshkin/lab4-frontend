@@ -1,7 +1,8 @@
 <script setup>
-import Start from "@/components/pages/Start.vue";
 </script>
 
 <template>
-  <Start/>
+  <div id="app">
+    <RouterView />
+  </div>
 </template>

@@ -1,7 +1,6 @@
 import {toast} from "vue3-toastify";
 import {ref} from "vue";
 
-
 export function handleAjaxResponse(responseData) {
     if (responseData.code !== 200) {
         switch (responseData.message) {
@@ -94,7 +93,7 @@ const link = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1"
 
 const loading = ref(false);
 
-export const handleSubmit = async (props, authForm) => {
+export const handleSubmit = async (props, authForm, router) => {
     loading.value = true;
 
     if (props.forWhat === 'register') {
@@ -121,6 +120,7 @@ export const handleSubmit = async (props, authForm) => {
 
         if (response.ok) {
             localStorage.setItem("jwt", JSON.stringify(response.headers.get("Authorization")));
+            router.push("/app");
         }
 
     } catch (e) {

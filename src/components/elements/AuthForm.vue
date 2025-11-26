@@ -4,6 +4,7 @@ import {
   handleSubmit,
 } from "@/utils/auth.js";
 import {reactive} from "vue";
+import {useRouter} from "vue-router";
 
 const props = defineProps({
   requiredValue: {
@@ -42,15 +43,17 @@ const props = defineProps({
 
 const authForm = reactive({
   username: "",
-  password: "",
+  password: ""
 });
+
+const router = useRouter();
 </script>
 
 <template>
   <div id="form" v-if="requiredValue" class="auth-form">
     <h1>{{ forWhatDescription }}</h1>
 
-    <form @submit.prevent="handleSubmit(props, authForm)">
+    <form @submit.prevent="handleSubmit(props, authForm, router)">
       <InputField
           v-model="authForm.username"
           :label="loginPhrase"
