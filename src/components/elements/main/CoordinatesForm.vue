@@ -37,11 +37,11 @@ const onSubmit = async () => {
     />
     <InputField
         v-model="props.form.r"
-        label="Координата R (-3 .. 5)"
+        label="Координата R (1 .. 5)"
         neededFor="R"
     />
 
-    <button type="submit">
+    <button class="working-button" type="submit">
       Отправить попадание
     </button>
   </form>

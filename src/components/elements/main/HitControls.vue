@@ -30,23 +30,18 @@ const submitFromCanvas = async ({ x, y }) => {
 
 <template>
   <div class="hit-controls">
-    <CoordinatesForm
-        :form="form"
-        @success="submitFromForm"
-    />
-
     <CanvasPlot
         :r="Number(form.r) || null"
         :hits="hits"
         @canvas-click="submitFromCanvas"
     />
+    <CoordinatesForm
+        :form="form"
+        @success="submitFromForm"
+    />
   </div>
 </template>
 
 <style scoped>
-.hit-controls {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-}
+
 </style>

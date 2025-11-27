@@ -6,7 +6,7 @@ const router = useRouter();
 </script>
 
 <template>
-<button @click="closeSession(router)">Закрыть сессию</button>
+<button class="working-button" @click="closeSession(router)">Закрыть сессию</button>
 </template>
 
 <style scoped>

@@ -15,23 +15,18 @@ const form = reactive({
   full: true,
 });
 
-// точки для канваса
 const hits = ref([]);
 
-// приводим статус строки таблицы к boolean
 function normalizeStatus(raw) {
   if (typeof raw === "boolean") return raw;
   const s = String(raw ?? "").trim().toLowerCase();
-  // подгони под свой формат, если нужно
   return s === "true" || s === "1" || s === "да" || s === "hit";
 }
 
-// аккуратно достаём rows из tableRef и следим за изменениями
 watch(
     () => {
       const t = tableRef.value?.rows;
       if (!t) return [];
-      // rows может быть либо ref, либо обычным массивом
       return Array.isArray(t) ? t : t.value ?? [];
     },
     (rows) => {
@@ -67,6 +62,12 @@ const onCanvasClick = async ({ x, y }) => {
 </script>
 
 <template>
+  <Canvas
+      :r="form.r"
+      :hits="hits"
+      @canvas-click="onCanvasClick"
+  />
+
   <div class="hits-page">
     <CoordinatesForm
         :form="form"
@@ -79,19 +80,9 @@ const onCanvasClick = async ({ x, y }) => {
     />
   </div>
 
-  <Canvas
-      :r="form.r"
-      :hits="hits"
-      @canvas-click="onCanvasClick"
-  />
-
   <CloseSessionButton />
 </template>
 
 <style scoped>
-.hits-page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+
 </style>

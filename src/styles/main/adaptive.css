@@ -1,0 +1,56 @@
+@media (min-width: 740px) {
+    .hits-page {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    .hits-page > form,
+    .hits-page > .table-wrapper {
+        flex: 1;
+        max-width: 520px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .table-wrapper {
+        height: 100%;
+    }
+}
+
+@media (min-width: 1145px) {
+    canvas {
+        margin-top: 48px;
+    }
+
+    .hits-page {
+        margin-bottom: 40px;
+    }
+}
+
+/* Мобильные: всё в колонку, на всю ширину */
+@media (max-width: 739px) {
+    canvas {
+        margin: 24px auto 16px;
+        max-width: 100%;
+    }
+
+    .hits-page {
+        padding: 0 8px;
+    }
+
+    .hits-page > form,
+    .hits-page > .table-wrapper {
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+        max-width: 100%;
+    }
+
+    .pagination .info {
+        width: 100%;
+        margin-left: 0;
+        font-size: 12px;
+    }
+
+    .working-button {
+        width: 260px;
+    }
+}

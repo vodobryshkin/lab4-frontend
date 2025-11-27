@@ -1,11 +1,11 @@
-.auth-form .buttons {
+.working-button, .auth-form .buttons {
     display: flex;
     flex-direction: column;
     gap: 10px;
     margin-top: 4px;
 }
 
-.buttons button {
+.working-button, .buttons button {
     width: 100%;
     padding: 10px 12px;
     border-radius: 8px;
@@ -17,11 +17,11 @@
     transform 0.05s ease;
 }
 
-.buttons button:hover {
+.working-button:hover, .buttons button:hover {
     background: #ffe9c7;
     border-color: #ffb74d;
 }
 
-.buttons button:active {
+.working-button:active, .buttons button:active {
     transform: translateY(1px);
 }

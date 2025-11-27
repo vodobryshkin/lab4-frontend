@@ -1,6 +1,6 @@
 <script setup>
 import { defineProps } from "vue";
-import { useTable } from "@/utils/table.js"; // путь оставляю как у тебя
+import { useTable } from "@/utils/table.js";
 
 const props = defineProps({
   pageSize: {
@@ -18,10 +18,9 @@ const {
   totalPages,
   pages,
   goToPage,
-  fetchPage, // важно, чтобы он реально возвращался из useTable
+  fetchPage,
 } = useTable(props);
 
-// чтобы родитель мог вызвать перезагрузку таблицы
 defineExpose({
   reload: fetchPage,
   rows,
@@ -90,5 +89,5 @@ defineExpose({
 </template>
 
 <style scoped>
-/* твои стили */
+
 </style>
