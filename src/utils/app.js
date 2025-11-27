@@ -2,7 +2,6 @@ import { toast } from "vue3-toastify";
 import { ref } from "vue";
 
 function validateNumber(potNumber) {
-    console.log(potNumber);
     if (!/-?\d+(\.\d+)?/.test(potNumber)) {
         return "IS_NOT_A_NUMBER";
     }
@@ -55,7 +54,7 @@ function validateCoordinatesForm(form) {
         dict = {
             x: "OK",
             y: "OK",
-            r: validateNumber(form.r.value),
+            r: validateNumber(form.r),
         };
     }
 

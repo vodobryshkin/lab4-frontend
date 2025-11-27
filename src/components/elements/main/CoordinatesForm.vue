@@ -1,19 +1,20 @@
 <script setup>
-import InputField from "@/components/elements/common/InputField.vue";
-import { reactive } from "vue";
+import InputField from "@/components/elements/common/InputField.vue"
 import { handleSubmit } from "@/utils/app.js";
 
 const emit = defineEmits(["success"]);
 
-const form = reactive({
-  x: "",
-  y: "",
-  r: "",
-  full: true,
-});
+const props = defineProps({
+  form: {
+    type: Object,
+    required: true,
+  }
+})
 
 const onSubmit = async () => {
-  const ok = await handleSubmit(form);
+  props.form.full = true;
+
+  const ok = await handleSubmit(props.form);
 
   if (ok) {
     emit("success");
@@ -21,20 +22,21 @@ const onSubmit = async () => {
 };
 </script>
 
+
 <template>
   <form @submit.prevent="onSubmit">
     <InputField
-        v-model="form.x"
+        v-model="props.form.x"
         label="Координата X (-3 .. 5)"
         neededFor="x"
     />
     <InputField
-        v-model="form.y"
+        v-model="props.form.y"
         label="Координата Y (-3 .. 5)"
         neededFor="y"
     />
     <InputField
-        v-model="form.r"
+        v-model="props.form.r"
         label="Координата R (-3 .. 5)"
         neededFor="R"
     />
