@@ -2,17 +2,20 @@ import { toast } from "vue3-toastify";
 import { ref } from "vue";
 
 function validateNumber(potNumber) {
-    if (!/-?\d+(\.\d+)?/.test(potNumber)) {
+    const str = String(potNumber).trim();
+
+    if (!/^-?\d+(\.\d+)?$/.test(str)) {
         return "IS_NOT_A_NUMBER";
     }
 
-    const number = Number(potNumber);
+    const number = Number(str);
 
     if (number <= -3 || number >= 5) {
         return "IS_NOT_IN_RANGE";
     }
     return "OK";
 }
+
 
 function showCorrectToast(dict) {
     if (dict.x === "OK" && dict.y === "OK" && dict.r === "OK") {
