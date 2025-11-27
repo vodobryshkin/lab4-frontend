@@ -1,5 +1,6 @@
 import {toast} from "vue3-toastify";
 import {ref} from "vue";
+import {API_PATH} from "@/utils/app.js";
 
 export function handleAjaxResponse(responseData) {
     if (responseData.code !== 200) {
@@ -89,8 +90,6 @@ export function validateAuthForm(form) {
     return validationData;
 }
 
-const link = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1"
-
 const loading = ref(false);
 
 export const handleSubmit = async (props, authForm, router) => {
@@ -106,7 +105,7 @@ export const handleSubmit = async (props, authForm, router) => {
     }
 
     try {
-        const response = await fetch(link + "/auth/" + props.forWhat, {
+        const response = await fetch(API_PATH + "/auth/" + props.forWhat, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

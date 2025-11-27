@@ -1,8 +1,7 @@
 import { ref, computed, onMounted } from "vue";
 import {closeSession} from "@/utils/close_session.js";
 import {useRouter} from "vue-router";
-
-const API_BASE = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
+import {API_PATH} from "@/utils/app.js";
 
 export function useTable(props) {
     const rows = ref([]);
@@ -34,10 +33,10 @@ export function useTable(props) {
 
         try {
             const [rowsRes, countRes] = await Promise.all([
-                fetch(`${API_BASE}/hits?limit=${props.pageSize}&offset=${offset}`, {
+                fetch(`${API_PATH}/hits?limit=${props.pageSize}&offset=${offset}`, {
                     headers: authHeaders(),
                 }),
-                fetch(`${API_BASE}/hits/amount`, {
+                fetch(`${API_PATH}/hits/amount`, {
                     headers: authHeaders(),
                 }),
             ]);

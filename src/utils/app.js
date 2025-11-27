@@ -2,6 +2,8 @@ import { toast } from "vue3-toastify";
 import { ref } from "vue";
 import {validateR} from "@/utils/canvas.js";
 
+export const API_PATH = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
+
 function validateNumber(potNumber) {
     const str = String(potNumber).trim().replace(",", ".");
     console.log("validateNumber:", str);
@@ -66,8 +68,6 @@ function validateCoordinatesForm(form) {
     return showCorrectToast(dict);
 }
 
-const link = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
-
 export const loading = ref(false);
 
 export const handleSubmit = async (form) => {
@@ -76,7 +76,7 @@ export const handleSubmit = async (form) => {
 
     if (validateCoordinatesForm(form)) {
         try {
-            const response = await fetch(link + "/hits/", {
+            const response = await fetch(API_PATH + "/hits/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
