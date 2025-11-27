@@ -45,11 +45,3 @@ watch(
       height="600"
   />
 </template>
-
-<style scoped>
-canvas {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  display: block;
-}
-</style>

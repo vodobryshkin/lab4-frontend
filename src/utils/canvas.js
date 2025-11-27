@@ -14,7 +14,7 @@ function validateR(rawR) {
 
     const num = Number(str);
 
-    if (num < 1 || num > 5) {
+    if (num < 1 || num > 4) {
         return null;
     }
 
@@ -31,16 +31,9 @@ export function initCanvas(canvasRef, props, emit) {
         };
     }
 
-    function getCurrentRName() {
-        const rNum = validateR(props.r);
-        if (rNum === null) return DEFAULT_R_NAME;
-        return String(rNum);
-    }
-
     function draw() {
         const rNum = validateR(props.r);
 
-        // если R невалидный — рисуем плоскость с "R"
         if (rNum === null) {
             drawCoordinatePlane(canvas, DEFAULT_R_NAME);
             drawAreas(canvas);
@@ -204,7 +197,7 @@ export function initCanvas(canvasRef, props, emit) {
     function drawPoint(canvas, x, y, rCurrent, status) {
         const ctx = canvas.getContext("2d");
         ctx.fillStyle = status
-            ? "rgb(83,239,60)"
+            ? "rgb(27,142,3)"
             : "rgba(211,28,28,0.8)";
 
         const unit = rLength / rCurrent;
@@ -214,6 +207,10 @@ export function initCanvas(canvasRef, props, emit) {
         const px = x * unit + cx;
         const py = -y * unit + cy;
 
+        if (!Number.isFinite(px) || !Number.isFinite(py)) {
+            return;
+        }
+
         ctx.beginPath();
         ctx.arc(px, py, 5, 0, 2 * Math.PI);
         ctx.fill();
@@ -222,11 +219,15 @@ export function initCanvas(canvasRef, props, emit) {
 
     function drawPoints(canvas, rCurrent) {
         (props.hits || []).forEach(({ x, y, status }) => {
-            drawPoint(canvas, x, y, rCurrent, status);
+            const xNum = Number(x);
+            const yNum = Number(y);
+            if (!Number.isFinite(xNum) || !Number.isFinite(yNum)) return;
+            drawPoint(canvas, xNum, yNum, rCurrent, !!status);
         });
     }
 
     function onCanvasClick(evt) {
+        // для клика R должен быть валидным в диапазоне 1..4
         const rNum = validateR(props.r);
         if (rNum === null) return;
 

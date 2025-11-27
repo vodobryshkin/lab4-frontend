@@ -1,9 +1,13 @@
+// src/utils/app.js
 import { toast } from "vue3-toastify";
 import { ref } from "vue";
 
 function validateNumber(potNumber) {
-    const str = String(potNumber).trim();
+    const str = String(potNumber).trim().replace(",", ".");
+    console.log("validateNumber:", str);
+    console.log(/^-?\d+(\.\d+)?$/.test(str));
 
+    // строго проверяем всю строку, а не кусок
     if (!/^-?\d+(\.\d+)?$/.test(str)) {
         return "IS_NOT_A_NUMBER";
     }
@@ -15,7 +19,6 @@ function validateNumber(potNumber) {
     }
     return "OK";
 }
-
 
 function showCorrectToast(dict) {
     if (dict.x === "OK" && dict.y === "OK" && dict.r === "OK") {
@@ -48,12 +51,14 @@ function validateCoordinatesForm(form) {
     let dict;
 
     if (form.full) {
+        // обычная форма: валидируем всё
         dict = {
             x: validateNumber(form.x),
             y: validateNumber(form.y),
             r: validateNumber(form.r),
         };
     } else {
+        // клик по канвасу: x и y считаем уже валидными, проверяем только R
         dict = {
             x: "OK",
             y: "OK",

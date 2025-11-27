@@ -24,6 +24,7 @@ const {
 // чтобы родитель мог вызвать перезагрузку таблицы
 defineExpose({
   reload: fetchPage,
+  rows,
 });
 </script>
 
