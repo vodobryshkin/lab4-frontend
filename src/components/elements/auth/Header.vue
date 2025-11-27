@@ -11,3 +11,19 @@ const variant = "294720";
   <h1 class="header__element header__element_student-variant">{{variant}}</h1>
 </header>
 </template>
+
+<style scoped>
+.header {
+  background: #2e7d32;
+  color: #ffffff;
+  padding: 30px 60px;
+
+  font-weight: 700;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-radius: 8px;
+}
+</style>

@@ -37,4 +37,43 @@ const onInput = (event) => {
 </template>
 
 <style scoped>
+.field {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.field-input {
+  width: 100%;
+  padding: 14px 12px 8px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: #f5f5f7;
+  font-size: 18px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.field-input:focus {
+  border-color: #368630;
+  background: #ffffff;
+}
+
+.field-label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: #8c8c8c;
+  pointer-events: none;
+  transition: 0.15s ease;
+}
+
+.field-input:focus + .field-label,
+.field-input:not(:placeholder-shown) + .field-label {
+  top: 4px;
+  transform: translateY(0);
+  font-size: 11px;
+  color: #5fa756;
+}
 </style>

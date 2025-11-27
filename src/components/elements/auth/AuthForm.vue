@@ -79,4 +79,56 @@ const router = useRouter();
 </template>
 
 <style scoped>
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+
+  font-size: 20px;
+
+  background: #fdfdfd;
+  padding: 24px 28px;
+  border-radius: 16px;
+  color: #0d0a0a;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+
+  max-width: 380px;
+  width: 100%;
+  margin: 40px auto 32px;
+}
+
+.auth-form h1 {
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.auth-form .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.buttons button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d0d0d0;
+  background: #f5f5f5;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+  transform 0.05s ease;
+}
+
+.buttons button:hover {
+  background: #ffe9c7;
+  border-color: #ffb74d;
+}
+
+.buttons button:active {
+  transform: translateY(1px);
+}
 </style>
