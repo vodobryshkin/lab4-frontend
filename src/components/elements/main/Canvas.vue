@@ -45,3 +45,16 @@ watch(
       height="600"
   />
 </template>
+
+<style scoped>
+canvas {
+  display: block;
+  margin: 40px auto 24px;
+  max-width: min(600px, 100% - 40px);
+  height: auto;
+
+  background: #fdfdfd;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+</style>

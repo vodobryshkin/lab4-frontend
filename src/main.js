@@ -9,8 +9,6 @@ import './styles/auth/adaptive.css'
 
 import './styles/page.css'
 
-import './styles/main/canvas.css'
-import './styles/main/table.css'
 import './styles/main/hits-page.css'
 import './styles/main/working-button.css'
 import './styles/main/adaptive.css'

@@ -89,5 +89,73 @@ defineExpose({
 </template>
 
 <style scoped>
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
 
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table,
+.data-table th,
+.data-table td,
+.pagination,
+.pagination button,
+.pagination .info {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.data-table th,
+.data-table td {
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.data-table th {
+  border-bottom: 1px solid #d0d0d0;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pagination button {
+  width: auto;
+  min-width: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #d0d0d0;
+  background: #f5f5f5;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease,
+  transform 0.05s ease;
+}
+
+.pagination button:hover {
+  background: #ffe9c7;
+  border-color: #ffb74d;
+}
+
+.pagination button:active {
+  transform: translateY(1px);
+}
+
+.pagination button.active {
+  background: #ffb74d;
+  border-color: #ffb74d;
+}
+
+.pagination .info {
+  margin-left: auto;
+  font-size: 13px;
+}
 </style>

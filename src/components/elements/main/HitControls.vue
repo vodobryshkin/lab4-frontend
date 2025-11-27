@@ -43,5 +43,14 @@ const submitFromCanvas = async ({ x, y }) => {
 </template>
 
 <style scoped>
-
+.hit-controls {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
 </style>
