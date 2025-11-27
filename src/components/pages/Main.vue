@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import CoordinatesForm from "@/components/elements/main/CoordinatesForm.vue";
 import PaginingTable from "@/components/elements/main/PaginingTable.vue";
+import CloseSessionButton from "@/components/elements/main/CloseSessionButton.vue";
 
 const tableRef = ref(null);
 
@@ -21,6 +22,7 @@ const handleHitSuccess = async () => {
         :page-size="10"
     />
   </div>
+  <CloseSessionButton/>
 </template>
 
 <style scoped>
