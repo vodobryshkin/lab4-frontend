@@ -41,23 +41,21 @@ export function useTable(props) {
                 }),
             ]);
 
-            let data = await rowsRes.json();
+            const rowsData = await rowsRes.json();
+            const countData = await countRes.json();
 
             if (!rowsRes.ok) {
-                if (data.message === "TOKEN_HAS_EXPIRED") {
+                if (rowsData.message === "TOKEN_HAS_EXPIRED") {
                     await closeSession(useRouter());
                     return;
                 }
             }
             if (!countRes.ok) {
-                if (data.message === "TOKEN_HAS_EXPIRED") {
+                if (countData.message === "TOKEN_HAS_EXPIRED") {
                     await closeSession(useRouter());
                     return;
                 }
             }
-
-            const rowsData = await rowsRes.json();
-            const countData = await countRes.json();
 
             rows.value = rowsData.hits;
             totalCount.value = countData.amount;
