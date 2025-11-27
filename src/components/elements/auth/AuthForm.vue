@@ -79,9 +79,4 @@ const router = useRouter();
 </template>
 
 <style scoped>
-.auth-form .buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
 </style>
