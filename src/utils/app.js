@@ -9,7 +9,7 @@ function validateNumber(potNumber) {
 
     const number = Number(potNumber);
 
-    if (number < -3 || number > 5) {
+    if (number <= -3 || number >= 5) {
         return "IS_NOT_IN_RANGE";
     }
     return "OK";
