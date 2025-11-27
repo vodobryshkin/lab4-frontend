@@ -1,13 +1,12 @@
-// src/utils/app.js
 import { toast } from "vue3-toastify";
 import { ref } from "vue";
+import {validateR} from "@/utils/canvas.js";
 
 function validateNumber(potNumber) {
     const str = String(potNumber).trim().replace(",", ".");
     console.log("validateNumber:", str);
     console.log(/^-?\d+(\.\d+)?$/.test(str));
 
-    // строго проверяем всю строку, а не кусок
     if (!/^-?\d+(\.\d+)?$/.test(str)) {
         return "IS_NOT_A_NUMBER";
     }
@@ -41,7 +40,7 @@ function showCorrectToast(dict) {
     if (dict.r === "IS_NOT_A_NUMBER") {
         toast.error("R не является числом");
     } else if (dict.r === "IS_NOT_IN_RANGE") {
-        toast.error("R не входит в промежуток (-3 .. 5)");
+        toast.error("R не входит в промежуток (1 .. 5)");
     }
 
     return false;
@@ -51,14 +50,12 @@ function validateCoordinatesForm(form) {
     let dict;
 
     if (form.full) {
-        // обычная форма: валидируем всё
         dict = {
             x: validateNumber(form.x),
             y: validateNumber(form.y),
-            r: validateNumber(form.r),
+            r: validateR(form.r),
         };
     } else {
-        // клик по канвасу: x и y считаем уже валидными, проверяем только R
         dict = {
             x: "OK",
             y: "OK",

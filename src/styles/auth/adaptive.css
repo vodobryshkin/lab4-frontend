@@ -23,7 +23,7 @@
     .auth-form {
         margin: 32px 16px 24px;
         padding: 20px 18px;
-        max-width: 100%;           /* почти на всю ширину экрана */
+        max-width: 100%;
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 

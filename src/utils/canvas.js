@@ -1,21 +1,23 @@
+import {toast} from "vue3-toastify";
+
 const rLength = 250;
 const DEFAULT_R_NAME = "R";
 
-function validateR(rawR) {
+export function validateR(rawR) {
     if (rawR === null || rawR === undefined || rawR === "") {
-        return null;
+        return "IS_NOT_A_NUMBER";
     }
 
     const str = String(rawR).trim().replace(",", ".");
 
     if (!/^-?\d+(\.\d+)?$/.test(str)) {
-        return null;
+        return "IS_NOT_A_NUMBER";
     }
 
     const num = Number(str);
 
-    if (num < 1 || num > 4) {
-        return null;
+    if (num <= 1 || num >= 5) {
+        return "IS_NOT_IN_RANGE";
     }
 
     return num;
@@ -34,7 +36,7 @@ export function initCanvas(canvasRef, props, emit) {
     function draw() {
         const rNum = validateR(props.r);
 
-        if (rNum === null) {
+        if (rNum === "IS_NOT_A_NUMBER" || rNum === "IS_NOT_IN_RANGE") {
             drawCoordinatePlane(canvas, DEFAULT_R_NAME);
             drawAreas(canvas);
             return;
@@ -227,9 +229,15 @@ export function initCanvas(canvasRef, props, emit) {
     }
 
     function onCanvasClick(evt) {
-        // для клика R должен быть валидным в диапазоне 1..4
         const rNum = validateR(props.r);
-        if (rNum === null) return;
+        if (rNum === "IS_NOT_A_NUMBER" || rNum === "IS_NOT_IN_RANGE")  {
+            if (rNum === "IS_NOT_IN_RANGE") {
+                toast.error("R не входит в промежуток (1 .. 5)");
+            } else {
+                toast.error("R не является числом");
+            }
+            return;
+        }
 
         const rect = canvas.getBoundingClientRect();
         const px = evt.clientX - rect.left;
