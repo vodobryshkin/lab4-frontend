@@ -1,4 +1,6 @@
 import { ref, computed, onMounted } from "vue";
+import {closeSession} from "@/utils/close_session.js";
+import {useRouter} from "vue-router";
 
 const API_BASE = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
 
@@ -40,11 +42,19 @@ export function useTable(props) {
                 }),
             ]);
 
+            let data = await rowsRes.json();
+
             if (!rowsRes.ok) {
-                throw new Error("Ошибка загрузки списка");
+                if (data.message === "TOKEN_HAS_EXPIRED") {
+                    await closeSession(useRouter());
+                    return;
+                }
             }
             if (!countRes.ok) {
-                throw new Error("Ошибка загрузки количества");
+                if (data.message === "TOKEN_HAS_EXPIRED") {
+                    await closeSession(useRouter());
+                    return;
+                }
             }
 
             const rowsData = await rowsRes.json();
