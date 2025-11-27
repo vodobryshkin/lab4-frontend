@@ -1,6 +1,26 @@
 const rLength = 250;
 const DEFAULT_R_NAME = "R";
 
+function validateR(rawR) {
+    if (rawR === null || rawR === undefined || rawR === "") {
+        return null;
+    }
+
+    const str = String(rawR).trim().replace(",", ".");
+
+    if (!/^-?\d+(\.\d+)?$/.test(str)) {
+        return null;
+    }
+
+    const num = Number(str);
+
+    if (num < 1 || num > 5) {
+        return null;
+    }
+
+    return num;
+}
+
 export function initCanvas(canvasRef, props, emit) {
     const canvas = canvasRef.value;
     if (!canvas) {
@@ -12,22 +32,26 @@ export function initCanvas(canvasRef, props, emit) {
     }
 
     function getCurrentRName() {
-        const r = props.r;
-        if (!r || r < 1 || r > 4) return DEFAULT_R_NAME;
-        return String(r);
+        const rNum = validateR(props.r);
+        if (rNum === null) return DEFAULT_R_NAME;
+        return String(rNum);
     }
 
-    function draw(rName = getCurrentRName()) {
-        if (Number(rName) < 1 || Number(rName) > 4) {
-            rName = DEFAULT_R_NAME;
+    function draw() {
+        const rNum = validateR(props.r);
+
+        // если R невалидный — рисуем плоскость с "R"
+        if (rNum === null) {
+            drawCoordinatePlane(canvas, DEFAULT_R_NAME);
+            drawAreas(canvas);
+            return;
         }
+
+        const rName = String(rNum);
 
         drawCoordinatePlane(canvas, rName);
         drawAreas(canvas);
-
-        if (rName === DEFAULT_R_NAME) return;
-
-        drawPoints(canvas, Number(rName));
+        drawPoints(canvas, rNum);
     }
 
     function drawCoordinatePlane(canvas, rName) {
@@ -65,7 +89,6 @@ export function initCanvas(canvasRef, props, emit) {
         ctx.fillText("x", canvas.width - 20, canvas.height / 2 + 20);
         ctx.fillText("y", canvas.width / 2 + 12, 12);
 
-        // дальше всё как у тебя: деления по x/y...
         // x -R
         ctx.moveTo(canvas.width / 2 - rLength, canvas.height / 2 + 10);
         ctx.lineTo(canvas.width / 2 - rLength, canvas.height / 2 - 10);
@@ -204,8 +227,8 @@ export function initCanvas(canvasRef, props, emit) {
     }
 
     function onCanvasClick(evt) {
-        const r = props.r;
-        if (!r || r < 1 || r > 4) return;
+        const rNum = validateR(props.r);
+        if (rNum === null) return;
 
         const rect = canvas.getBoundingClientRect();
         const px = evt.clientX - rect.left;
@@ -213,7 +236,7 @@ export function initCanvas(canvasRef, props, emit) {
 
         const cx = canvas.width / 2;
         const cy = canvas.height / 2;
-        const unit = rLength / r;
+        const unit = rLength / rNum;
 
         const x = +(((px - cx) / unit).toFixed(3));
         const y = +((-(py - cy) / unit).toFixed(3));
@@ -222,11 +245,11 @@ export function initCanvas(canvasRef, props, emit) {
     }
 
     canvas.addEventListener("click", onCanvasClick);
-    draw(getCurrentRName());
+    draw();
 
     return {
         redraw() {
-            draw(getCurrentRName());
+            draw();
         },
         destroy() {
             canvas.removeEventListener("click", onCanvasClick);
