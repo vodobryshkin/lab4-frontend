@@ -1,5 +1,5 @@
-import {toast} from "vue3-toastify";
-import {ref} from "vue";
+import { toast } from "vue3-toastify";
+import { ref } from "vue";
 
 function validateNumber(potNumber) {
     console.log(potNumber);
@@ -9,7 +9,7 @@ function validateNumber(potNumber) {
 
     const number = Number(potNumber);
 
-    if (number < -3 && number > 5) {
+    if (number < -3 || number > 5) {
         return "IS_NOT_IN_RANGE";
     }
     return "OK";
@@ -17,7 +17,7 @@ function validateNumber(potNumber) {
 
 function showCorrectToast(dict) {
     if (dict.x === "OK" && dict.y === "OK" && dict.r === "OK") {
-        toast.success("Запрос отправлен")
+        toast.success("Запрос отправлен");
         return true;
     }
 
@@ -49,25 +49,26 @@ function validateCoordinatesForm(form) {
         dict = {
             x: validateNumber(form.x),
             y: validateNumber(form.y),
-            r: validateNumber(form.r)
-        }
+            r: validateNumber(form.r),
+        };
     } else {
         dict = {
             x: "OK",
             y: "OK",
             r: validateNumber(form.r.value),
-        }
+        };
     }
 
     return showCorrectToast(dict);
 }
 
-const link = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1"
+const link = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
 
-const loading = ref(false);
+export const loading = ref(false);
 
 export const handleSubmit = async (form) => {
     loading.value = true;
+    let success = false;
 
     if (validateCoordinatesForm(form)) {
         try {
@@ -75,19 +76,23 @@ export const handleSubmit = async (form) => {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "Authorization": localStorage.getItem("jwt")
+                    "Authorization": localStorage.getItem("jwt"),
                 },
                 body: JSON.stringify(form),
             });
 
-            const data = await response.json();
-
-            console.log(data)
+            if (response.ok) {
+                success = true;
+            }
 
         } catch (e) {
             console.error(e);
         } finally {
             loading.value = false;
         }
+    } else {
+        loading.value = false;
     }
+
+    return success;
 };

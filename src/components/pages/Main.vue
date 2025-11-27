@@ -1,14 +1,32 @@
 <script setup>
-
+import { ref } from "vue";
 import CoordinatesForm from "@/components/elements/main/CoordinatesForm.vue";
+import PaginingTable from "@/components/elements/main/PaginingTable.vue";
+
+const tableRef = ref(null);
+
+const handleHitSuccess = async () => {
+  if (tableRef.value) {
+    await tableRef.value.reload();
+  }
+};
 </script>
 
 <template>
-<form>
-<CoordinatesForm/>
-</form>
+  <div class="hits-page">
+    <CoordinatesForm @success="handleHitSuccess" />
+
+    <PaginingTable
+        ref="tableRef"
+        :page-size="10"
+    />
+  </div>
 </template>
 
 <style scoped>
-
+.hits-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 </style>

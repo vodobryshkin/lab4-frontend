@@ -1,20 +1,28 @@
 <script setup>
-
 import InputField from "@/components/elements/common/InputField.vue";
-import {reactive} from "vue";
-import {handleSubmit} from "@/utils/app.js";
+import { reactive } from "vue";
+import { handleSubmit } from "@/utils/app.js";
+
+const emit = defineEmits(["success"]);
 
 const form = reactive({
   x: "",
   y: "",
   r: "",
   full: true,
-})
+});
 
+const onSubmit = async () => {
+  const ok = await handleSubmit(form);
+
+  if (ok) {
+    emit("success");
+  }
+};
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit(form)">
+  <form @submit.prevent="onSubmit">
     <InputField
         v-model="form.x"
         label="Координата X (-3 .. 5)"
@@ -32,10 +40,11 @@ const form = reactive({
     />
 
     <button type="submit">
-      {{ "Отправить попадание" }}
+      Отправить попадание
     </button>
   </form>
 </template>
 
 <style scoped>
+
 </style>
