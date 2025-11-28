@@ -2,7 +2,8 @@ import { toast } from "vue3-toastify";
 import { ref } from "vue";
 import {validateR} from "@/utils/canvas.js";
 
-export const API_PATH = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
+// export const API_PATH = "http://localhost:8080/lab4-backend-1.0-SNAPSHOT/api/v1";
+export const API_PATH = "/api/v1";
 
 function validateNumber(potNumber) {
     const str = String(potNumber).trim().replace(",", ".");
@@ -52,29 +53,40 @@ function validateCoordinatesForm(form) {
     let dict;
 
     if (form.full) {
+        const rRes = validateR(form.r);
+
         dict = {
             x: validateNumber(form.x),
             y: validateNumber(form.y),
-            r: validateR(form.r),
+            r: (rRes === "IS_NOT_A_NUMBER" || rRes === "IS_NOT_IN_RANGE") ? rRes : "OK",
+            // если validateR вернул число — считаем, что всё ОК
         };
     } else {
+        const rRes = validateR(form.r);
+
         dict = {
             x: "OK",
             y: "OK",
-            r: validateNumber(form.r),
+            r: (rRes === "IS_NOT_A_NUMBER" || rRes === "IS_NOT_IN_RANGE") ? rRes : "OK",
         };
     }
 
+    console.log("validation dict =", dict);
     return showCorrectToast(dict);
 }
+
 
 export const loading = ref(false);
 
 export const handleSubmit = async (form) => {
+    console.log("onSubmit form:", JSON.stringify(form));
     loading.value = true;
     let success = false;
 
-    if (validateCoordinatesForm(form)) {
+    const isValid = validateCoordinatesForm(form);
+    console.log("validateCoordinatesForm result:", isValid);
+
+    if (isValid) {
         try {
             const response = await fetch(API_PATH + "/hits/", {
                 method: "POST",
@@ -85,18 +97,22 @@ export const handleSubmit = async (form) => {
                 body: JSON.stringify(form),
             });
 
+            console.log("response status:", response.status);
+
             if (response.ok) {
                 success = true;
             }
 
         } catch (e) {
-            console.error(e);
+            console.error("fetch error:", e);
         } finally {
             loading.value = false;
         }
     } else {
+        console.log("validation failed, request NOT sent");
         loading.value = false;
     }
 
     return success;
 };
+
